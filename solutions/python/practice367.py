@@ -1,16 +1,21 @@
 # Problem: Minimum Absolute Difference
 # Source: https://leetcode.com/problems/minimum-absolute-difference/
 # Difficulty: Easy
+# Note: Sort the array, then scan adjacent pairs and keep all ties for the smallest difference.
+
 
 class Solution(object):
     def minimumAbsDifference(self, arr):
         arr.sort()
 
+
         mn = float('inf')
         res = []
 
+
         for i in range(len(arr) - 1):
             diff = arr[i+1] - arr[i]
+
 
             if diff < mn:
                 mn = diff
